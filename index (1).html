@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MIRAGE — Sanguis Lunae</title>
+<meta name="description" content="Mirage Rerir — Soysuz Varis. Karakter sayfası.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌙</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@400;600&family=Rajdhani:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#07060a;--ink:#e9e6f0;--dim:#8b869a;--mag:#e0289f;--mag2:#ff5cc8;--vio:#6b3cff;--card:#0e0c14cc}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:'Rajdhani',sans-serif;font-size:19px;line-height:1.6;overflow-x:hidden}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;background:radial-gradient(ellipse at center,transparent 55%,#000 120%),repeating-linear-gradient(0deg,#0000 0 2px,#0000000d 2px 3px)}
+canvas#fx{position:fixed;inset:0;z-index:0;pointer-events:none}
+main,nav,footer{position:relative;z-index:2}
+/* gate */
+#gate{position:fixed;inset:0;z-index:100;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;transition:opacity 1.4s,visibility 1.4s}
+#gate.out{opacity:0;visibility:hidden}
+#gate .moon{width:120px;height:120px;border-radius:50%;box-shadow:inset -34px 0 0 0 var(--mag),0 0 60px #e0289f66;animation:pulse 3s infinite}
+#gate p{font-family:Cinzel;letter-spacing:.5em;color:var(--dim);font-size:13px}
+.btn{font-family:Cinzel;letter-spacing:.35em;font-size:14px;color:var(--ink);background:none;border:1px solid var(--mag);padding:14px 38px;cursor:pointer;position:relative;overflow:hidden;text-decoration:none;display:inline-block;transition:.3s}
+.btn:hover{background:var(--mag);box-shadow:0 0 30px var(--mag);color:#000}
+@keyframes pulse{50%{box-shadow:inset -34px 0 0 0 var(--mag),0 0 110px #e0289faa}}
+/* nav */
+nav{position:fixed;top:0;left:0;right:0;z-index:60;display:flex;justify-content:space-between;align-items:center;padding:16px 4vw;background:linear-gradient(#000c,#0000);backdrop-filter:blur(2px)}
+nav .logo{font-family:'Cinzel Decorative';font-weight:900;letter-spacing:.2em;color:var(--mag2);text-shadow:0 0 14px var(--mag)}
+nav ul{display:flex;gap:26px;list-style:none}
+nav a{color:var(--ink);text-decoration:none;font-family:Cinzel;font-size:12px;letter-spacing:.25em;opacity:.7;transition:.3s}
+nav a:hover{opacity:1;color:var(--mag2);text-shadow:0 0 10px var(--mag)}
+#snd{background:none;border:1px solid #fff3;color:var(--ink);font-family:Cinzel;font-size:11px;letter-spacing:.2em;padding:6px 12px;cursor:pointer}
+@media(max-width:800px){nav ul{display:none}}
+/* hero */
+.hero{min-height:100vh;display:grid;grid-template-columns:1.1fr 1fr;align-items:center;padding:100px 6vw 40px;gap:30px;position:relative}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 75% 50%,#e0289f33,transparent 55%)}
+.hero h1{font-family:'Cinzel Decorative';font-weight:900;font-size:clamp(54px,11vw,150px);line-height:1;letter-spacing:.06em;position:relative;background:linear-gradient(180deg,#fff,#b9b3cc 60%,#5d5870);-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 0 25px #e0289f55)}
+.glitch::before,.glitch::after{content:attr(data-t);position:absolute;left:0;top:0;width:100%;-webkit-text-fill-color:initial;background:none;pointer-events:none;opacity:.8}
+.glitch::before{color:var(--mag);animation:gl 3.2s infinite;clip-path:inset(0 0 60% 0)}
+.glitch::after{color:var(--vio);animation:gl 2.6s infinite reverse;clip-path:inset(55% 0 0 0)}
+@keyframes gl{0%,92%,100%{transform:none}93%{transform:translate(-6px,2px)}95%{transform:translate(6px,-3px)}97%{transform:translate(-3px,1px)}}
+.sub{font-family:Cinzel;letter-spacing:.6em;color:var(--mag2);font-size:clamp(11px,1.4vw,16px);margin:18px 0 8px}
+.tag{color:var(--dim);font-style:italic;max-width:480px;margin-bottom:34px}
+.portrait{position:relative;justify-self:center;width:min(430px,85%);aspect-ratio:3/4;clip-path:polygon(12% 0,100% 0,100% 88%,88% 100%,0 100%,0 12%);border:1px solid var(--mag);animation:float 7s ease-in-out infinite}
+.portrait img{width:100%;height:100%;object-fit:cover;filter:contrast(1.1) saturate(1.15);transition:.6s}
+.portrait:hover img{transform:scale(1.07)}
+@keyframes float{50%{transform:translateY(-14px)}}
+.scroll{position:absolute;bottom:22px;left:50%;font-family:Cinzel;font-size:11px;letter-spacing:.4em;color:var(--dim);animation:bob 2s infinite}
+@keyframes bob{50%{transform:translateY(8px)}}
+@media(max-width:800px){.hero{grid-template-columns:1fr;text-align:center}.tag{margin-inline:auto}}
+/* sections */
+section{padding:110px 6vw;max-width:1200px;margin:auto}
+h2{font-family:'Cinzel Decorative';font-size:clamp(28px,4vw,46px);letter-spacing:.12em;margin-bottom:12px;text-shadow:0 0 22px #e0289f66}
+h2 small{display:block;font-family:Cinzel;font-size:12px;letter-spacing:.5em;color:var(--mag2);margin-bottom:8px;font-weight:400}
+.line{width:90px;height:2px;background:linear-gradient(90deg,var(--mag),transparent);margin-bottom:46px}
+.rv{opacity:0;transform:translateY(40px);transition:1s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+/* sheet */
+.sheet{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.cell{background:var(--card);border:1px solid #ffffff14;border-left:3px solid var(--mag);padding:18px 22px;transition:.35s;backdrop-filter:blur(4px)}
+.cell:hover{transform:translateY(-5px);border-color:var(--mag2);box-shadow:0 8px 30px #e0289f33}
+.cell b{display:block;font-family:Cinzel;font-weight:400;font-size:11px;letter-spacing:.35em;color:var(--mag2);margin-bottom:4px}
+.cell.wide{grid-column:1/-1}
+.red{background:#fff;color:#fff;padding:0 6px;cursor:not-allowed;user-select:none;transition:.4s}
+.red:hover{background:var(--mag);color:var(--mag);letter-spacing:.3em}
+/* traits */
+.traits{display:flex;flex-wrap:wrap;gap:12px;margin-top:10px}
+.traits span{border:1px solid #fff2;padding:8px 18px;font-family:Cinzel;font-size:13px;letter-spacing:.15em;transition:.3s;background:var(--card)}
+.traits span:hover{background:var(--mag);color:#000;box-shadow:0 0 24px var(--mag)}
+.bars{margin-top:34px;display:grid;gap:16px;max-width:600px}
+.bar{font-family:Cinzel;font-size:12px;letter-spacing:.25em}
+.bar i{display:block;height:5px;background:#ffffff18;margin-top:6px;position:relative}
+.bar i::after{content:"";position:absolute;left:0;top:0;bottom:0;width:0;background:linear-gradient(90deg,var(--vio),var(--mag2));box-shadow:0 0 12px var(--mag);transition:2s .3s}
+.in .bar i::after{width:var(--w)}
+/* timeline */
+.tl{position:relative;padding-left:34px;border-left:1px solid #e0289f66}
+.ev{position:relative;margin-bottom:34px;background:var(--card);padding:24px 28px;border:1px solid #ffffff12;cursor:pointer;transition:.35s}
+.ev::before{content:"";position:absolute;left:-42px;top:30px;width:15px;height:15px;background:var(--bg);border:2px solid var(--mag);transform:rotate(45deg);transition:.3s}
+.ev:hover::before,.ev.open::before{background:var(--mag);box-shadow:0 0 18px var(--mag)}
+.ev:hover{border-color:var(--mag)}
+.ev em{font-family:Cinzel;font-style:normal;font-size:11px;letter-spacing:.4em;color:var(--mag2)}
+.ev h3{font-family:Cinzel;font-size:22px;letter-spacing:.08em;margin:2px 0}
+.ev p{max-height:0;overflow:hidden;color:#cfcbd9;transition:max-height .7s,margin .4s}
+.ev.open p{max-height:420px;margin-top:12px}
+.ev h3::after{content:" +";color:var(--mag)}
+.ev.open h3::after{content:" −"}
+.quote{font-family:Cinzel;font-size:clamp(18px,2.6vw,30px);text-align:center;letter-spacing:.06em;padding:70px 6vw;color:var(--mag2);text-shadow:0 0 25px var(--mag)}
+/* gallery */
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px}
+.gal div{overflow:hidden;border:1px solid #ffffff1a;position:relative}
+.gal img{width:100%;display:block;transition:.8s;filter:saturate(1.1)}
+.gal div:hover img{transform:scale(1.08) rotate(.6deg)}
+.gal div::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 60%,#000a);pointer-events:none}
+.links{display:flex;flex-wrap:wrap;gap:18px}
+ul.tri{list-style:none}
+ul.tri li::before{content:"◆ ";color:var(--mag)}
+footer{text-align:center;padding:60px 20px 80px;font-family:Cinzel;font-size:11px;letter-spacing:.4em;color:var(--dim)}
+.cur{position:fixed;width:26px;height:26px;border:1px solid var(--mag2);border-radius:50%;pointer-events:none;z-index:200;transform:translate(-50%,-50%);transition:width .2s,height .2s,background .2s;mix-blend-mode:screen}
+.cur.h{width:56px;height:56px;background:#e0289f33}
+@media(hover:none){.cur{display:none}}
+</style>
+</head>
+<body>
+
+<div id="gate">
+  <div class="moon"></div>
+  <p>SANGUIS LUNAE</p>
+  <button class="btn" id="enter">GİR</button>
+  <p style="font-size:10px;letter-spacing:.3em;opacity:.5">🔊 SES AÇIK DENEYİM İÇİN</p>
+</div>
+
+<canvas id="fx"></canvas>
+<div class="cur" id="cur"></div>
+
+<nav>
+  <div class="logo">M◐</div>
+  <ul>
+    <li><a href="#kimlik">KİMLİK</a></li>
+    <li><a href="#kisilik">KİŞİLİK</a></li>
+    <li><a href="#hikaye">HİKÂYE</a></li>
+    <li><a href="#gorunum">GÖRÜNÜM</a></li>
+    <li><a href="#plot">PLOT</a></li>
+  </ul>
+  <button id="snd">♪ SES: AÇIK</button>
+</nav>
+
+<main>
+<header class="hero" id="top">
+  <div>
+    <div class="sub">SANGUIS LUNAE — SOYSUZ VARİS</div>
+    <h1 class="glitch" data-t="MIRAGE">MIRAGE</h1>
+    <p class="tag">“Bir insanın gerçek yüzü, senden bir şey kaybetmesi gerektiğinde ortaya çıkar.”</p>
+    <a href="#kimlik" class="btn">KARAKTERİ TANI</a>
+  </div>
+  <div class="portrait"><img src="img1.png" alt="Mirage"></div>
+  <div class="scroll">AŞAĞI KAYDIR</div>
+</header>
+
+<section id="kimlik">
+  <h2 class="rv"><small>I.</small>KARAKTER BELGESİ</h2><div class="line"></div>
+  <div class="sheet rv">
+    <div class="cell"><b>AD / SOYAD</b>Mirage Rerir</div>
+    <div class="cell"><b>YAŞ / CİNSİYET</b>19 · Erkek</div>
+    <div class="cell"><b>BOY / KİLO</b>1.84 / 79</div>
+    <div class="cell"><b>IRK / TÜR</b>Human</div>
+    <div class="cell"><b>OLUŞUM / HANE</b><span class="red">██████</span></div>
+    <div class="cell"><b>HOBİ / FOBİ</b>Dövüşmek ve kendisine eziyet edenlerle uğraşmak dışında ne bir zevki ne de bir korkusu var…</div>
+    <div class="cell wide"><b>TRIVIA / EK DETAYLAR</b><ul class="tri"><li>Çok yalnız.</li></ul></div>
+  </div>
+</section>
+
+<section id="kisilik">
+  <h2 class="rv"><small>II.</small>KİŞİLİK</h2><div class="line"></div>
+  <div class="rv">
+    <p style="max-width:760px;color:#cfcbd9">Soğukkanlı görünür; ama bu sakinlik huzurdan değil, sürekli tetikte olma ihtiyacından doğar. Sözlere değil davranışlara inanır, güven kazanmak yerine bilgi toplar. Geçmişini her gün yanında taşır ve kendisine yapılanları asla unutmaz.</p>
+    <div class="traits"><span>Şüpheci</span><span>Gözlemci</span><span>Sessiz</span><span>İnatçı</span><span>Kinci</span><span>Tetikte</span><span>Bağımsız</span></div>
+    <div class="bars">
+      <div class="bar">FİZİKSEL GÜÇ<i style="--w:82%"></i></div>
+      <div class="bar">GÖZLEM<i style="--w:90%"></i></div>
+      <div class="bar">DAYANIKLILIK<i style="--w:88%"></i></div>
+      <div class="bar">BÜYÜ YETENEĞİ<i style="--w:18%"></i></div>
+      <div class="bar">GÜVEN<i style="--w:6%"></i></div>
+    </div>
+  </div>
+</section>
+
+<div class="quote rv">“Beklemeyi bıraktı. Bir daha kimsenin merhametine muhtaç kalmayacaktı.”</div>
+
+<section id="hikaye">
+  <h2 class="rv"><small>III.</small>HİKÂYE VE GEÇMİŞ</h2><div class="line"></div>
+  <div class="tl">
+    <div class="ev rv"><em>YAŞ 0–5</em><h3>İsimsiz Bir Başlangıç</h3><p>Kutlamalarla karşılanmayan bir doğum. Ne bir aile, ne bir isim… Onu kimin getirdiği, neden bırakıldığı hiç açıklanmadı. Beş yaşına gelmeden ağlamanın her zaman duyulmadığını öğrendi ve ihtiyaçlarını dile getirmeyi bıraktı. İlk kaybı, hiç sahip olmadığı şeydi: bir yere ait olma ihtimali.</p></div>
+    <div class="ev rv"><em>YAŞ 6–8</em><h3>İlk İhanet</h3><p>Kimsesiz çocuklardan oluşan küçük bir düzene katıldı; ilk kez bir grubun parçası olduğuna inandı. Yiyecekler kaybolunca suç ona atıldı. Savunacak ailesi, soyadı yoktu. Dışlandı ve ilk kuralını öğrendi: bir insanın gerçek yüzü, senden bir şey kaybetmesi gerektiğinde ortaya çıkar.</p></div>
+    <div class="ev rv"><em>YAŞ 9–11</em><h3>Açlığın Öğrettiği</h3><p>Barınaksız ve aç kaldığı yıllar. Büyüde yetersiz olduğunu fark edince bedenini geliştirmeye yöneldi. Ona ara sıra yardım eden yaşlı adam bir gün izsiz kayboldu. Cevapsız kalan sorularla yaşamayı öğrendi.</p></div>
+    <div class="ev rv"><em>YAŞ 12–14</em><h3>Korkunun Ardındaki Yüz</h3><p>Sessizliği bir silaha dönüştü: yüzlere, ellere, çelişkilere bakıyordu. On üç yaşında kendisini kullanmak isteyen bir gruba “hayır” dedi ve tehditlere rağmen geri adım atmadı. En büyük korkusu artık yalnızlık değil, yeniden başkalarının insafına kalmaktı.</p></div>
+    <div class="ev rv"><em>YAŞ 15–16</em><h3>Soyadının Olmadığı Dünya</h3><p>Dünyanın insanları isimlerine ve soylarına göre sınıflandırdığını gördü. Öfkesi kişisel bir aşağılanmadan büyüdü ve bir soruya dönüştü: Saygıyı güç mü getiriyordu, yoksa doğulan aile mi?</p></div>
+    <div class="ev rv"><em>YAŞ 17</em><h3>Kırılma Noktası: Geriye Kalan Nefret</h3><p>Onu aralarına aldığını sanan grup, kimsesizliğini fırsat bildi ve işler ters gidince suçu ona yükledi. Mirage bağırmadı, merhamet dilenmedi; sessizce her şeyi zihnine kazıdı. Umudunu kaybettiği an değil, kurtulması için başkasına güvenmeyi bıraktığı an kırıldı. Nefretini bastırmak yerine onunla yaşamaya karar verdi.</p></div>
+    <div class="ev rv"><em>YAŞ 18</em><h3>Kendi Yolunu Seçmek</h3><p>Onu bekleyen bir yuva ya da cevaplar yoktu. Dünya değişmemişti, değişen Mirage’dı. Aile mi arayacaktı, yoksa onu terk edenlerle mi yüzleşecekti? Cevabı netti: kendisine eziyet eden bu dünyayı yakıp yıkmak istiyordu.</p></div>
+  </div>
+</section>
+
+<section id="gorunum">
+  <h2 class="rv"><small>IV.</small>GÖRÜNÜM</h2><div class="line"></div>
+  <div class="gal rv"><div><img src="img1.png" alt=""></div><div><img src="img2.png" alt=""></div></div>
+</section>
+
+<section id="plot">
+  <h2 class="rv"><small>V.</small>TRAIT / PLOT</h2><div class="line"></div>
+  <div class="links rv">
+    <a class="btn" target="_blank" rel="noopener" href="https://discord.com/channels/1551555236655665194/1557718550339387503">TRAIT</a>
+    <a class="btn" target="_blank" rel="noopener" href="https://discord.com/channels/1551555236655665194/1557850907318812773">PLOT</a>
+  </div>
+</section>
+</main>
+
+<footer>MIRAGE RERİR · SANGUIS LUNAE · SOYSUZ VARİS</footer>
+
+<script>
+// ---------- audio (WebAudio: ambient drone + sfx, dosya gerekmez) ----------
+let ac, master, on = true, started = false;
+function startAudio(){
+  if(started) return; started = true;
+  ac = new (window.AudioContext||window.webkitAudioContext)();
+  master = ac.createGain(); master.gain.value = 0; master.connect(ac.destination);
+  master.gain.linearRampToValueAtTime(.5, ac.currentTime+4);
+  const lp = ac.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=700; lp.connect(master);
+  const lfo = ac.createOscillator(), lg = ac.createGain(); lfo.frequency.value=.07; lg.gain.value=350; lfo.connect(lg); lg.connect(lp.frequency); lfo.start();
+  [55,82.4,110,164.8,220.5].forEach((f,i)=>{
+    const o=ac.createOscillator(), g=ac.createGain();
+    o.type = i%2?'sawtooth':'sine'; o.frequency.value=f; o.detune.value=(Math.random()-.5)*14;
+    g.gain.value = .12/(i+1)+.02; o.connect(g); g.connect(lp); o.start();
+  });
+  // soft bell notes
+  const notes=[329.6,392,440,523.3,293.7];
+  setInterval(()=>{ if(!on) return; bell(notes[Math.floor(Math.random()*notes.length)]/2,.05); }, 4200);
+  heartbeat();
+}
+function bell(f,v){
+  const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();
+  o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+4);
+  o.connect(g);g.connect(master);o.start(t);o.stop(t+4.2);
+}
+function heartbeat(){
+  setInterval(()=>{ if(!on) return; thud(.5); setTimeout(()=>thud(.35),260); },2600);
+}
+function thud(v){
+  const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();
+  o.frequency.setValueAtTime(70,t);o.frequency.exponentialRampToValueAtTime(30,t+.25);
+  g.gain.setValueAtTime(v*.5,t);g.gain.exponentialRampToValueAtTime(.001,t+.3);
+  o.connect(g);g.connect(master);o.start(t);o.stop(t+.35);
+}
+function sfx(type){
+  if(!ac||!on) return; const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();
+  if(type==='hover'){o.type='triangle';o.frequency.setValueAtTime(900,t);o.frequency.exponentialRampToValueAtTime(1400,t+.08);g.gain.setValueAtTime(.05,t);g.gain.exponentialRampToValueAtTime(.001,t+.12);}
+  else if(type==='click'){o.type='sawtooth';o.frequency.setValueAtTime(220,t);o.frequency.exponentialRampToValueAtTime(40,t+.35);g.gain.setValueAtTime(.18,t);g.gain.exponentialRampToValueAtTime(.001,t+.4);}
+  else {o.type='sine';o.frequency.setValueAtTime(500,t);o.frequency.exponentialRampToValueAtTime(250,t+.2);g.gain.setValueAtTime(.08,t);g.gain.exponentialRampToValueAtTime(.001,t+.25);}
+  o.connect(g);g.connect(master);o.start(t);o.stop(t+.5);
+}
+document.getElementById('enter').onclick=()=>{
+  startAudio(); setTimeout(()=>sfx('click'),50);
+  document.getElementById('gate').classList.add('out');
+};
+document.getElementById('snd').onclick=function(){
+  on=!on; if(master) master.gain.linearRampToValueAtTime(on?.5:0, ac.currentTime+.5);
+  this.textContent='♪ SES: '+(on?'AÇIK':'KAPALI');
+};
+document.querySelectorAll('a,.btn,.ev,.cell,.traits span,button').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{sfx('hover');cur.classList.add('h')});
+  el.addEventListener('mouseleave',()=>cur.classList.remove('h'));
+  el.addEventListener('click',()=>sfx('click'));
+});
+document.querySelectorAll('.ev').forEach(e=>e.addEventListener('click',()=>{e.classList.toggle('open');sfx('open')}));
+
+// ---------- cursor ----------
+const cur=document.getElementById('cur');
+addEventListener('mousemove',e=>{cur.style.left=e.clientX+'px';cur.style.top=e.clientY+'px'});
+
+// ---------- scroll reveal ----------
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in')}}),{threshold:.15});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+// ---------- particles: magenta petals + embers ----------
+const cv=document.getElementById('fx'),cx=cv.getContext('2d');
+let W,H,P=[];
+function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight}
+addEventListener('resize',rs);rs();
+function mk(init){return{x:Math.random()*W,y:init?Math.random()*H:H+20,s:Math.random()*10+4,vx:(Math.random()-.5)*.6,vy:-(Math.random()*.7+.2),r:Math.random()*6,vr:(Math.random()-.5)*.03,a:Math.random()*.6+.2,c:Math.random()<.75?'#e0289f':'#b9a6ff'}}
+for(let i=0;i<70;i++)P.push(mk(true));
+let mx=W/2;addEventListener('mousemove',e=>mx=e.clientX);
+(function loop(){
+  cx.clearRect(0,0,W,H);
+  P.forEach((p,i)=>{
+    p.x+=p.vx+(mx-W/2)*.00008*p.s;p.y+=p.vy;p.r+=p.vr;
+    if(p.y<-30)P[i]=mk(false);
+    cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.globalAlpha=p.a;cx.fillStyle=p.c;cx.shadowColor=p.c;cx.shadowBlur=12;
+    cx.beginPath();cx.moveTo(0,-p.s);cx.quadraticCurveTo(p.s*.7,0,0,p.s);cx.quadraticCurveTo(p.s*.15,0,0,-p.s);cx.fill();cx.restore();
+  });
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
